@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Questions Every Security Team Should Ask About AI Agents</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #f4f5fb; line-height: 1.5; }
+    .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+
+    /* Header */
+    .header { background: linear-gradient(135deg, #3B3FBC 0%, #6B5CE7 100%); color: white; padding: 36px 40px; border-radius: 14px; margin-bottom: 20px; }
+    .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; margin-bottom: 10px; }
+    .header h1 { font-size: 1.9rem; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+    .header p { font-size: 1rem; opacity: 0.95; line-height: 1.55; max-width: 680px; }
+    .header .thesis { margin-top: 14px; font-size: 0.95rem; font-weight: 600; background: rgba(255,255,255,0.14); display: inline-block; padding: 8px 16px; border-radius: 8px; }
+
+    /* Question cards */
+    .q-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+    .q-head { display: flex; align-items: center; gap: 16px; padding: 18px 22px 14px 22px; }
+    .q-num { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; color: white; }
+    .num-discover { background: #1E40AF; }
+    .num-protect { background: #065F46; }
+    .num-defend { background: #3C3489; }
+    .q-title-block { flex: 1; }
+    .q-tag { display: inline-block; font-size: 0.65rem; padding: 2px 9px; border-radius: 4px; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .tag-discover { background: #DBEAFE; color: #1E40AF; }
+    .tag-protect { background: #D1FAE5; color: #065F46; }
+    .tag-defend { background: #EDE9FE; color: #3C3489; }
+    .q-title { font-size: 1.15rem; font-weight: 700; color: #1a1a2e; line-height: 1.25; }
+
+    .q-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid #f1f5f9; }
+    .q-box { padding: 16px 22px; }
+    .q-box.why { background: #ffffff; border-right: 1px solid #e2e8f0; }
+    .q-box.what { background: #EEEDFE; }
+    .box-label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 7px; }
+    .why .box-label { color: #64748b; }
+    .what .box-label { color: #3B3FBC; }
+    .q-box p { font-size: 0.9rem; color: #475569; line-height: 1.55; }
+    .q-box.what p { color: #1a1a2e; }
+    .q-box ul { list-style: none; margin-top: 8px; }
+    .q-box li { font-size: 0.85rem; color: #475569; padding: 2px 0 2px 16px; position: relative; }
+    .q-box li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: #6B5CE7; }
+
+    /* Spotlight on Q4 */
+    .q-card.spotlight { border: 2px solid #6B5CE7; }
+    .spotlight-flag { background: #EEEDFE; color: #3C3489; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 5px 22px; }
+
+    /* CTA */
+    .cta { background: linear-gradient(135deg, #3B3FBC 0%, #6B5CE7 100%); color: white; padding: 28px 32px; border-radius: 14px; margin-top: 20px; text-align: center; }
+    .cta h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+    .cta p { opacity: 0.95; font-size: 0.95rem; margin-bottom: 14px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .cta .cta-link { display: inline-block; font-size: 1.05rem; font-weight: 700; color: white; text-decoration: underline; }
+
+    .footer { text-align: center; color: #94a3b8; font-size: 0.78rem; margin-top: 16px; }
+
+    @media (max-width: 640px) {
+        .q-body { grid-template-columns: 1fr; }
+        .q-box.why { border-right: none; border-bottom: 1px solid #f1f5f9; }
+        .header h1 { font-size: 1.5rem; }
+    }
+
+    /* Intro framing */
+    .intro { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 26px; margin-bottom: 20px; }
+    .intro h2 { font-size: 1.25rem; color: #1a1a2e; margin-bottom: 12px; }
+    .intro p { font-size: 0.92rem; color: #475569; line-height: 1.6; margin-bottom: 12px; }
+    .intro p:last-child { margin-bottom: 0; }
+    .intro strong { color: #3B3FBC; }
+    .intro-callout { background: #EEEDFE; border-left: 4px solid #6B5CE7; border-radius: 8px; padding: 14px 18px; margin: 16px 0; font-size: 0.9rem; color: #3C3489; font-weight: 600; line-height: 1.5; }
+    .intro-lead { font-size: 0.92rem; color: #1a1a2e; font-weight: 600; margin-top: 4px; }
+
+    .section-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #6B5CE7; margin: 28px 0 12px 4px; }
+
+    /* Self-assessment */
+    .assess { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 26px; margin-bottom: 20px; }
+    .assess h2 { font-size: 1.25rem; color: #1a1a2e; margin-bottom: 6px; }
+    .assess .sub { font-size: 0.9rem; color: #64748b; margin-bottom: 16px; }
+    .assess-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid #e8ecf3; border-radius: 8px; margin-bottom: 8px; }
+    .assess-check { width: 20px; height: 20px; min-width: 20px; border: 2px solid #cbd5e1; border-radius: 5px; }
+    .assess-q { font-size: 0.88rem; color: #1a1a2e; font-weight: 500; flex: 1; }
+    .assess-tag { font-size: 0.6rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.4px; }
+    .score-guide { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .score-band { border-radius: 8px; padding: 12px 14px; }
+    .score-band .num { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .score-band .desc { font-size: 0.78rem; line-height: 1.4; }
+    .band-low { background: #FEF2F2; color: #991B1B; }
+    .band-mid { background: #FFFBEB; color: #92400E; }
+    .band-high { background: #ECFDF5; color: #065F46; }
+
+    @media print {
+        .page-break { page-break-before: always; }
+        .q-card, .intro, .assess, .cta { page-break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="eyebrow">Permiso · AI Agent Security</div>
+        <h1>5 Questions Every Security Team Should Ask About AI Agents</h1>
+        <p>As organizations move beyond copilots and start deploying autonomous agents across the enterprise, security teams need answers to five fundamental questions. The teams that can answer them are the ones who can scale AI adoption without losing control.</p>
+        <div class="thesis">AI agents are not just models. They are identities interacting with your systems, data, and workflows.</div>
+    </div>
+
+    <div class="intro">
+        <h2>Why AI agents change the security equation</h2>
+        <p>Enterprises are moving fast from copilots that suggest to autonomous agents that act. These agents authenticate, assume credentials, call tools, connect to MCP servers, and reach data and downstream systems on their own, often at machine speed and without a human in the loop for each decision.</p>
+        <p>That breaks the assumptions most security programs were built on. An agent is not a model sitting behind an API. It is an <strong>identity</strong> operating inside your environment, and like any identity it can be over-permissioned, compromised, or simply do something it was never supposed to do. The difference is that an agent does it faster, can spawn sub-agents that inherit its access, and rarely understands the policies a human would.</p>
+        <div class="intro-callout">Most security tools lose visibility the moment an agent authenticates. Everything the agent does next, the post-authentication blind spot, is where the real risk lives.</div>
+        <p class="intro-lead">Before you scale AI adoption, there are five questions your security team needs to be able to answer.</p>
+    </div>
+
+    <div class="section-eyebrow">The five questions</div>
+
+    <!-- Q1 -->
+    <div class="q-card">
+        <div class="q-head">
+            <div class="q-num num-discover">1</div>
+            <div class="q-title-block">
+                <span class="q-tag tag-discover">DISCOVER</span>
+                <div class="q-title">What AI agents exist in my environment?</div>
+            </div>
+        </div>
+        <div class="q-body">
+            <div class="q-box why">
+                <span class="box-label">Why it matters</span>
+                <p>You cannot secure what you cannot see. Most organizations find far more agents than they expected, including shadow agents nobody registered and agents running where traditional tools never look.</p>
+            </div>
+            <div class="q-box what">
+                <span class="box-label">What Permiso does</span>
+                <p>Discovers and inventories every agent wherever it runs:</p>
+                <ul>
+                    <li>Endpoints, cloud infrastructure, and SaaS apps</li>
+                    <li>Repositories, Azure Functions, AWS Lambdas, and VMs</li>
+                </ul>
+                <p style="margin-top:8px;">Combines deep inspection with runtime analysis, so it identifies agents even when source code is not accessible, by observing AI model usage and agent behavior.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+        <div class="q-head">
+            <div class="q-num num-discover">2</div>
+            <div class="q-title-block">
+                <span class="q-tag tag-discover">DISCOVER</span>
+                <div class="q-title">What identity is the agent using?</div>
+            </div>
+        </div>
+        <div class="q-body">
+            <div class="q-box why">
+                <span class="box-label">Why it matters</span>
+                <p>An agent's risk comes from the access it inherits. To understand what an agent can reach, you have to know which identity is actually driving its actions.</p>
+            </div>
+            <div class="q-box what">
+                <span class="box-label">What Permiso does</span>
+                <p>Determines how each agent authenticates and what identity is acting on its behalf:</p>
+                <ul>
+                    <li>IAM roles assumed by Lambdas and functions</li>
+                    <li>Human user identities and service accounts</li>
+                    <li>OAuth-delegated identities</li>
+                    <li>Hard-coded credentials</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+        <div class="q-head">
+            <div class="q-num num-defend">3</div>
+            <div class="q-title-block">
+                <span class="q-tag tag-defend">DEFEND</span>
+                <div class="q-title">What did the agent do?</div>
+            </div>
+        </div>
+        <div class="q-body">
+            <div class="q-box why">
+                <span class="box-label">Why it matters</span>
+                <p>Discovery and attribution give you the static picture. They do not tell you what the agent actually does once it is running, which is where the real exposure lives.</p>
+            </div>
+            <div class="q-box what">
+                <span class="box-label">What Permiso does</span>
+                <p>Tracks each agent's runtime activity:</p>
+                <ul>
+                    <li>Which tools it called</li>
+                    <li>What data it accessed</li>
+                    <li>What actions it performed</li>
+                </ul>
+                <p style="margin-top:8px;">Extends Permiso's existing human and machine identity monitoring to AI agents, with agent-specific context.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q4 - SPOTLIGHT -->
+    <div class="q-card spotlight">
+        <div class="spotlight-flag">The question most teams overlook</div>
+        <div class="q-head">
+            <div class="q-num num-protect">4</div>
+            <div class="q-title-block">
+                <span class="q-tag tag-protect">PROTECT</span>
+                <div class="q-title">Is the agent operating within security and governance boundaries?</div>
+            </div>
+        </div>
+        <div class="q-body">
+            <div class="q-box why">
+                <span class="box-label">Why it matters</span>
+                <p>Human users are governed by policy, training, and oversight. AI agents are not. They do not acknowledge acceptable-use policies, follow secure development guidelines, or apply judgment. They simply operate within the permissions and autonomy they were given, so the guardrails have to be technical.</p>
+            </div>
+            <div class="q-box what">
+                <span class="box-label">What Permiso does</span>
+                <p>Validates that agents are operating safely:</p>
+                <ul>
+                    <li>Following least-privilege principles</li>
+                    <li>Limited to appropriate levels of autonomy</li>
+                    <li>Complying with organizational policies and controls</li>
+                </ul>
+                <p style="margin-top:8px;">Gives you a way to prove least privilege, enforce guardrails, and continuously validate policy compliance.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+        <div class="q-head">
+            <div class="q-num num-defend">5</div>
+            <div class="q-title-block">
+                <span class="q-tag tag-defend">DEFEND</span>
+                <div class="q-title">How do we contain an agent when it goes off the rails?</div>
+            </div>
+        </div>
+        <div class="q-body">
+            <div class="q-box why">
+                <span class="box-label">Why it matters</span>
+                <p>Detection without containment is just a notification. When an agent behaves unexpectedly at machine speed, you need to stop it in real time, before unauthorized actions spread.</p>
+            </div>
+            <div class="q-box what">
+                <span class="box-label">What Permiso does</span>
+                <p>Provides real-time response and containment:</p>
+                <ul>
+                    <li>Detects malicious, risky, or unintended behavior</li>
+                    <li>Acts as the endpoint-protection equivalent for agents</li>
+                    <li>Triggers an agent kill switch to contain the threat</li>
+                    <li>Prevents further unauthorized actions once detected</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+    <div class="assess">
+        <h2>Score your team</h2>
+        <p class="sub">Check every question your team can answer confidently today, with evidence, not assumptions.</p>
+
+        <div class="assess-item">
+            <div class="assess-check"></div>
+            <span class="assess-q">We can inventory every AI agent running across cloud, SaaS, endpoints, and code, including shadow agents.</span>
+            <span class="assess-tag tag-discover">DISCOVER</span>
+        </div>
+        <div class="assess-item">
+            <div class="assess-check"></div>
+            <span class="assess-q">We know which identity each agent authenticates as and what credentials it is using.</span>
+            <span class="assess-tag tag-discover">DISCOVER</span>
+        </div>
+        <div class="assess-item">
+            <div class="assess-check"></div>
+            <span class="assess-q">We can trace what an agent did at runtime: tools called, data accessed, actions taken.</span>
+            <span class="assess-tag tag-defend">DEFEND</span>
+        </div>
+        <div class="assess-item">
+            <div class="assess-check"></div>
+            <span class="assess-q">We can prove each agent is operating within least privilege and policy boundaries.</span>
+            <span class="assess-tag tag-protect">PROTECT</span>
+        </div>
+        <div class="assess-item">
+            <div class="assess-check"></div>
+            <span class="assess-q">We can contain an agent in real time with a kill switch at the identity layer.</span>
+            <span class="assess-tag tag-defend">DEFEND</span>
+        </div>
+
+        <div class="score-guide">
+            <div class="score-band band-low">
+                <div class="num">0–2</div>
+                <div class="desc">Significant blind spots. Agents are operating in your environment faster than you can see or control them. Start with discovery.</div>
+            </div>
+            <div class="score-band band-mid">
+                <div class="num">3–4</div>
+                <div class="desc">A foundation, with gaps. You have partial visibility but cannot yet attribute, govern, or contain agents end to end.</div>
+            </div>
+            <div class="score-band band-high">
+                <div class="num">5</div>
+                <div class="desc">Strong footing. You can see, attribute, govern, and contain agents. Now keep pace as your agent footprint grows.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <h3>Find the agents you don't know are running</h3>
+        <p>If you could not check every box, you have gaps attackers can exploit. A complimentary agentic audit from Permiso shows you exactly which agents are running in your environment, what identities they use, and where your exposure is.</p>
+        <a class="cta-link" href="https://hero.permiso.io/request-agentic-audit">Request your agentic audit →</a>
+    </div>
+
+</div>
+</body>
+</html>
